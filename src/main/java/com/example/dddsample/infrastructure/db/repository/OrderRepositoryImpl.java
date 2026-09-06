@@ -85,9 +85,9 @@ public class OrderRepositoryImpl implements OrderRepository {
         try {
             orderMapper.insert(toOrderRecord(order));
             orderItemMapper.insertAll(
-                    order.items().stream().map(item -> toOrderItemRecord(order.id(), item)).toList());
+                    order.getItems().stream().map(item -> toOrderItemRecord(order.getId(), item)).toList());
         } catch (final DuplicateKeyException e) {
-            orderMapper.updateStatusAndPayment(order.id().value(), order.status().name(), order.paymentId());
+            orderMapper.updateStatusAndPayment(order.getId().value(), order.getStatus().name(), order.getPaymentId());
         }
     }
 
@@ -134,17 +134,17 @@ public class OrderRepositoryImpl implements OrderRepository {
      */
     private OrderRecord toOrderRecord(final Order order) {
         return new OrderRecord(
-                order.id().value(),
-                order.customerId().value(),
-                order.status().name(),
-                order.totalAmount().amount(),
-                order.totalAmount().currency(),
-                order.shippingAddress().postalCode(),
-                order.shippingAddress().prefecture(),
-                order.shippingAddress().city(),
-                order.shippingAddress().street(),
-                order.paymentId(),
-                order.createdAt());
+                order.getId().value(),
+                order.getCustomerId().value(),
+                order.getStatus().name(),
+                order.getTotalAmount().amount(),
+                order.getTotalAmount().currency(),
+                order.getShippingAddress().postalCode(),
+                order.getShippingAddress().prefecture(),
+                order.getShippingAddress().city(),
+                order.getShippingAddress().street(),
+                order.getPaymentId(),
+                order.getCreatedAt());
     }
 
     /**
@@ -156,12 +156,12 @@ public class OrderRepositoryImpl implements OrderRepository {
      */
     private OrderItemRecord toOrderItemRecord(final OrderId orderId, final OrderItem item) {
         return new OrderItemRecord(
-                item.id().value(),
+                item.getId().value(),
                 orderId.value(),
-                item.productId().value(),
-                item.productName(),
-                item.unitPrice().amount(),
-                item.unitPrice().currency(),
-                item.quantity().value());
+                item.getProductId().value(),
+                item.getProductName(),
+                item.getUnitPrice().amount(),
+                item.getUnitPrice().currency(),
+                item.getQuantity().value());
     }
 }

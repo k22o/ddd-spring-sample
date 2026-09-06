@@ -3,27 +3,36 @@ package com.example.dddsample.domain.model.order;
 import com.example.dddsample.domain.model.product.ProductId;
 import com.example.dddsample.domain.model.shared.Money;
 import com.example.dddsample.domain.model.shared.Quantity;
+import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 
 /**
  * 注文明細を表す、{@link Order} 集約内のEntity。
- *
- * @param id          注文明細ID
- * @param productId   商品ID
- * @param productName 注文時点の商品名（スナップショット）
- * @param unitPrice   注文時点の単価（スナップショット）
- * @param quantity    数量
+ * record型に変換できるけど、今後の拡張を考えて、entityはclassで実装する。
  */
 @NullMarked
-public record OrderItem(OrderItemId id, ProductId productId, String productName, Money unitPrice, Quantity quantity) {
+@Getter
+public class OrderItem {
+
+    final OrderItemId id;
+    final ProductId productId;
+    final String productName;
+    final Money unitPrice;
+    final Quantity quantity;
 
     /**
      * @throws IllegalArgumentException 商品名が空の場合
      */
-    public OrderItem {
+    public OrderItem(OrderItemId id, ProductId productId, String productName, Money unitPrice, Quantity quantity) {
         if (productName.isBlank()) {
             throw new IllegalArgumentException("商品名は必須です");
         }
+
+        this.id = id;
+        this.productId = productId;
+        this.productName = productName;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
     }
 
     /**

@@ -42,14 +42,14 @@ public record OrderResultDto(
      */
     public static OrderResultDto from(final Order order) {
         return new OrderResultDto(
-                order.id().value(),
-                order.customerId().value(),
-                order.status(),
-                order.shippingAddress(),
-                order.items().stream().map(Item::from).toList(),
-                order.totalAmount(),
-                order.paymentId(),
-                order.createdAt());
+                order.getId().value(),
+                order.getCustomerId().value(),
+                order.getStatus(),
+                order.getShippingAddress(),
+                order.getItems().stream().map(Item::from).toList(),
+                order.getTotalAmount(),
+                order.getPaymentId(),
+                order.getCreatedAt());
     }
 
     /**
@@ -71,10 +71,10 @@ public record OrderResultDto(
          */
         public static Item from(final OrderItem orderItem) {
             return new Item(
-                    orderItem.productId().value(),
-                    orderItem.productName(),
-                    orderItem.unitPrice(),
-                    orderItem.quantity().value(),
+                    orderItem.getProductId().value(),
+                    orderItem.getProductName(),
+                    orderItem.getUnitPrice(),
+                    orderItem.getQuantity().value(),
                     orderItem.subtotal());
         }
     }

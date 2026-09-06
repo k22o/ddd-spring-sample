@@ -85,8 +85,8 @@ class OrderRepositoryImplTest {
 
             final Order order = orderRepository.findById(new OrderId("order-1"));
 
-            assertThat(order.id()).isEqualTo(new OrderId("order-1"));
-            assertThat(order.items()).hasSize(2);
+            assertThat(order.getId()).isEqualTo(new OrderId("order-1"));
+            assertThat(order.getItems()).hasSize(2);
         }
 
         @Test
@@ -116,13 +116,13 @@ class OrderRepositoryImplTest {
             final List<Order> orders = orderRepository.findByCustomerId(new CustomerId("customer-1"));
 
             assertThat(orders).hasSize(2);
-            final Order order1 = orders.stream().filter(o -> o.id().value().equals("order-1")).findFirst()
+            final Order order1 = orders.stream().filter(o -> o.getId().value().equals("order-1")).findFirst()
                     .orElseThrow();
-            final Order order2 = orders.stream().filter(o -> o.id().value().equals("order-2")).findFirst()
+            final Order order2 = orders.stream().filter(o -> o.getId().value().equals("order-2")).findFirst()
                     .orElseThrow();
-            assertThat(order1.items()).extracting(item -> item.id().value())
+            assertThat(order1.getItems()).extracting(item -> item.getId().value())
                     .containsExactlyInAnyOrder("item-1", "item-2");
-            assertThat(order2.items()).extracting(item -> item.id().value())
+            assertThat(order2.getItems()).extracting(item -> item.getId().value())
                     .containsExactly("item-3");
         }
 

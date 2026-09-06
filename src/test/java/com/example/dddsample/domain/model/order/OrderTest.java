@@ -64,9 +64,9 @@ class OrderTest {
                     ADDRESS,
                     CREATED_AT);
 
-            assertThat(order.status()).isEqualTo(OrderStatus.PENDING);
-            assertThat(order.totalAmount()).isEqualTo(new Money(new BigDecimal("2500"), "JPY"));
-            assertThat(order.paymentId()).isNull();
+            assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
+            assertThat(order.getTotalAmount()).isEqualTo(new Money(new BigDecimal("2500"), "JPY"));
+            assertThat(order.getPaymentId()).isNull();
         }
 
         @Test
@@ -88,8 +88,8 @@ class OrderTest {
 
             final Order confirmed = order.confirm("payment-1");
 
-            assertThat(confirmed.status()).isEqualTo(OrderStatus.CONFIRMED);
-            assertThat(confirmed.paymentId()).isEqualTo("payment-1");
+            assertThat(confirmed.getStatus()).isEqualTo(OrderStatus.CONFIRMED);
+            assertThat(confirmed.getPaymentId()).isEqualTo("payment-1");
         }
 
         @Test
@@ -122,7 +122,7 @@ class OrderTest {
 
             final Order cancelled = order.cancel();
 
-            assertThat(cancelled.status()).isEqualTo(OrderStatus.CANCELLED);
+            assertThat(cancelled.getStatus()).isEqualTo(OrderStatus.CANCELLED);
         }
 
         @Test

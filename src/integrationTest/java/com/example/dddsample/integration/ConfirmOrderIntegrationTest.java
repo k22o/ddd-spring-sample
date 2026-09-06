@@ -113,8 +113,8 @@ class ConfirmOrderIntegrationTest {
                 .andExpect(header().string("Cache-Control", "private,no-store"));
 
         final Order confirmed = orderRepository.findById(new OrderId("order-1"));
-        assertThat(confirmed.status()).isEqualTo(OrderStatus.CONFIRMED);
-        assertThat(confirmed.paymentId()).isEqualTo("payment-1");
+        assertThat(confirmed.getStatus()).isEqualTo(OrderStatus.CONFIRMED);
+        assertThat(confirmed.getPaymentId()).isEqualTo("payment-1");
     }
 
     @Test
@@ -129,7 +129,7 @@ class ConfirmOrderIntegrationTest {
                 .andExpect(status().isConflict());
 
         final Order order = orderRepository.findById(new OrderId("order-1"));
-        assertThat(order.status()).isEqualTo(OrderStatus.PENDING);
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
     }
 
     @Test
@@ -155,6 +155,6 @@ class ConfirmOrderIntegrationTest {
                 .andExpect(status().isPaymentRequired());
 
         final Order order = orderRepository.findById(new OrderId("order-1"));
-        assertThat(order.status()).isEqualTo(OrderStatus.PENDING);
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
     }
 }

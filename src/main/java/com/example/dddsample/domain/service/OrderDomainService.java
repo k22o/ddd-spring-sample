@@ -38,10 +38,10 @@ public class OrderDomainService {
     public Order confirmOrder(final Order order) {
         final List<String> reservationIds = new ArrayList<>();
         try {
-            for (final OrderItem item : order.items()) {
+            for (final OrderItem item : order.getItems()) {
                 reservationIds.add(reserve(item));
             }
-            final String paymentId = paymentClient.charge(order.customerId(), order.totalAmount());
+            final String paymentId = paymentClient.charge(order.getCustomerId(), order.getTotalAmount());
             return order.confirm(paymentId);
         } catch (final InsufficientStockException | PaymentFailedException ex) {
             reservationIds.forEach(inventoryClient::cancelReservation);
@@ -50,9 +50,9 @@ public class OrderDomainService {
     }
 
     private String reserve(final OrderItem item) {
-        if (!inventoryClient.checkStock(item.productId(), item.quantity())) {
-            throw new InsufficientStockException(item.productId().value());
+        if (!inventoryClient.checkStock(item.getProductId(), item.getQuantity())) {
+            throw new InsufficientStockException(item.getProductId().value());
         }
-        return inventoryClient.reserve(item.productId(), item.quantity());
+        return inventoryClient.reserve(item.getProductId(), item.getQuantity());
     }
 }

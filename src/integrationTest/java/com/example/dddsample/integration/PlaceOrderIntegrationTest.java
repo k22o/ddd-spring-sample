@@ -75,13 +75,13 @@ class PlaceOrderIntegrationTest {
         final String orderId = JsonPath.read(result.getResponse().getContentAsString(), "$.orderId");
 
         final Order saved = orderRepository.findById(new OrderId(orderId));
-        assertThat(saved.customerId()).isEqualTo(new CustomerId("customer-1"));
-        assertThat(saved.status()).isEqualTo(OrderStatus.PENDING);
-        assertThat(saved.items()).hasSize(1);
-        assertThat(saved.items().getFirst().productName()).isEqualTo("商品A");
-        assertThat(saved.items().getFirst().unitPrice().amount()).isEqualByComparingTo(new BigDecimal("1000"));
-        assertThat(saved.items().getFirst().quantity().value()).isEqualTo(2);
-        assertThat(saved.totalAmount().amount()).isEqualByComparingTo(new BigDecimal("2000"));
+        assertThat(saved.getCustomerId()).isEqualTo(new CustomerId("customer-1"));
+        assertThat(saved.getStatus()).isEqualTo(OrderStatus.PENDING);
+        assertThat(saved.getItems()).hasSize(1);
+        assertThat(saved.getItems().getFirst().getProductName()).isEqualTo("商品A");
+        assertThat(saved.getItems().getFirst().getUnitPrice().amount()).isEqualByComparingTo(new BigDecimal("1000"));
+        assertThat(saved.getItems().getFirst().getQuantity().value()).isEqualTo(2);
+        assertThat(saved.getTotalAmount().amount()).isEqualByComparingTo(new BigDecimal("2000"));
     }
 
     @Test

@@ -3,6 +3,7 @@ package com.example.dddsample.domain.model.order;
 import com.example.dddsample.domain.model.customer.CustomerId;
 import com.example.dddsample.domain.model.shared.Address;
 import com.example.dddsample.domain.model.shared.Money;
+import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -10,40 +11,50 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * 注文を表す集約ルート。
- *
- * @param id               注文ID
- * @param customerId       顧客ID
- * @param status           注文ステータス
- * @param items            注文明細（1件以上必須）
- * @param totalAmount      合計金額
- * @param shippingAddress  配送先住所
- * @param paymentId        外部決済サービスの支払いID（未確定の場合は {@code null}）
- * @param createdAt        注文日時
+ * 注文を表す集約ルートEntity。
  */
 @NullMarked
-public record Order(
-        OrderId id,
-        CustomerId customerId,
-        OrderStatus status,
-        List<OrderItem> items,
-        Money totalAmount,
-        Address shippingAddress,
-        @Nullable String paymentId,
-        LocalDateTime createdAt) {
+@Getter
+public class Order {
+
+        OrderId id;
+        CustomerId customerId;
+        OrderStatus status;
+        List<OrderItem> items;
+        Money totalAmount;
+        Address shippingAddress;
+        @Nullable String paymentId;
+        LocalDateTime createdAt;
 
     /**
      * @throws IllegalArgumentException 注文明細が1件もない場合
      */
-    public Order {
+    public Order(OrderId id,
+                  CustomerId customerId,
+                  OrderStatus status,
+                  List<OrderItem> items,
+                  Money totalAmount,
+                  Address shippingAddress,
+                  @Nullable String paymentId,
+                  LocalDateTime createdAt
+                  ) {
         if (items.isEmpty()) {
             throw new IllegalArgumentException("注文明細は1件以上必須です");
         }
-        items = List.copyOf(items);
+
+        this.id = id;
+        this.customerId = customerId;
+        this.status = status;
+        this.items = List.copyOf(items);
+        this.totalAmount = totalAmount;
+        this.shippingAddress = shippingAddress;
+        this.paymentId = paymentId;
+        this.createdAt = createdAt;
     }
 
     /**
      * 新規注文を作成する。ステータスは {@link OrderStatus#PENDING}、合計金額は明細から自動計算される。
+     * もし、生成をcreateだけにさせないなら、constructorをprivateにする
      *
      * @param id              注文ID
      * @param customerId      顧客ID

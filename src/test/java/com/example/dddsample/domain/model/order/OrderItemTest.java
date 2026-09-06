@@ -40,7 +40,7 @@ class OrderItemTest {
                     new Money(new BigDecimal("1000"), "JPY"),
                     new Quantity(1));
 
-            assertThat(item.productName()).isEqualTo("商品A");
+            assertThat(item.getProductName()).isEqualTo("商品A");
         }
     }
 

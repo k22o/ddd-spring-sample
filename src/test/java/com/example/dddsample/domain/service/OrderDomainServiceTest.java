@@ -73,12 +73,12 @@ class OrderDomainServiceTest {
             when(inventoryClient.checkStock(new ProductId("product-2"), new Quantity(2))).thenReturn(true);
             when(inventoryClient.reserve(new ProductId("product-1"), new Quantity(2))).thenReturn("reservation-1");
             when(inventoryClient.reserve(new ProductId("product-2"), new Quantity(2))).thenReturn("reservation-2");
-            when(paymentClient.charge(new CustomerId("customer-1"), order.totalAmount())).thenReturn("payment-1");
+            when(paymentClient.charge(new CustomerId("customer-1"), order.getTotalAmount())).thenReturn("payment-1");
 
             final Order confirmed = orderDomainService.confirmOrder(order);
 
-            assertThat(confirmed.status()).isEqualTo(OrderStatus.CONFIRMED);
-            assertThat(confirmed.paymentId()).isEqualTo("payment-1");
+            assertThat(confirmed.getStatus()).isEqualTo(OrderStatus.CONFIRMED);
+            assertThat(confirmed.getPaymentId()).isEqualTo("payment-1");
             verify(inventoryClient, never()).cancelReservation(any());
         }
 
@@ -103,7 +103,7 @@ class OrderDomainServiceTest {
             when(inventoryClient.reserve(new ProductId("product-1"), new Quantity(2))).thenReturn("reservation-1");
             when(inventoryClient.checkStock(new ProductId("product-2"), new Quantity(2))).thenReturn(true);
             when(inventoryClient.reserve(new ProductId("product-2"), new Quantity(2))).thenReturn("reservation-2");
-            when(paymentClient.charge(new CustomerId("customer-1"), order.totalAmount()))
+            when(paymentClient.charge(new CustomerId("customer-1"), order.getTotalAmount()))
                     .thenThrow(new PaymentFailedException("決済に失敗しました"));
 
             assertThatThrownBy(() -> orderDomainService.confirmOrder(order))

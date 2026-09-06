@@ -79,7 +79,7 @@ class PlaceOrderUseCaseTest {
 
             final ArgumentCaptor<Order> captor = ArgumentCaptor.forClass(Order.class);
             verify(orderRepository).save(captor.capture());
-            assertThat(captor.getValue().customerId()).isEqualTo(new CustomerId("customer-1"));
+            assertThat(captor.getValue().getCustomerId()).isEqualTo(new CustomerId("customer-1"));
         }
 
         @Test
