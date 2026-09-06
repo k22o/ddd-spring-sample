@@ -5,7 +5,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 商品を表す参照用集約。
+ * 商品を表す参照用集約値オブジェクト。
  *
  * @param id          商品ID
  * @param name        商品名
