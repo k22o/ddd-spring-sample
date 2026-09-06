@@ -18,10 +18,15 @@ class CustomerTest {
     @Nested
     class Constructor {
 
+        // builderを使ったテストを試しに書いてみる
         @Test
         void 氏名が空の場合はIllegalArgumentExceptionをスローする() {
-            assertThatThrownBy(() -> new Customer(new CustomerId("customer-1"), " ", "test@example.com", ADDRESS))
-                    .isInstanceOf(IllegalArgumentException.class);
+            final Customer.CustomerBuilder customerBUilder = Customer.builder()
+                    .id(new CustomerId("customer-1"))
+                    .name(" ")
+                    .email("test@example.com")
+                    .address(ADDRESS);
+            assertThatThrownBy(customerBUilder::build).isInstanceOf(IllegalArgumentException.class);
         }
 
         @Test

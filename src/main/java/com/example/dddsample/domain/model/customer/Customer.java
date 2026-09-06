@@ -1,10 +1,11 @@
 package com.example.dddsample.domain.model.customer;
 
 import com.example.dddsample.domain.model.shared.Address;
+import lombok.Builder;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * 顧客を表す集約。
+ * 顧客を表す集約VO。
  *
  * @param id      顧客ID
  * @param name    氏名
@@ -12,6 +13,7 @@ import org.jspecify.annotations.NullMarked;
  * @param address 住所
  */
 @NullMarked
+@Builder
 public record Customer(CustomerId id, String name, String email, Address address) {
 
     /**
