@@ -33,7 +33,6 @@ public class OrderDomainService {
      * @return 確定後の注文
      * @throws InsufficientStockException 在庫が不足している場合
      * @throws PaymentFailedException     決済に失敗した場合
-     * @throws IllegalStateException      注文のステータスが {@link com.example.dddsample.domain.model.order.OrderStatus#PENDING} でない場合
      */
     public Order confirmOrder(final Order order) {
         final List<String> reservationIds = new ArrayList<>();

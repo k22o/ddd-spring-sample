@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.shared;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -18,15 +19,15 @@ class MoneyTest {
     class Constructor {
 
         @Test
-        void 金額が負値の場合はIllegalArgumentExceptionをスローする() {
+        void 金額が負値の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Money(new BigDecimal("-1"), "JPY"))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void 通貨コードが空の場合はIllegalArgumentExceptionをスローする() {
+        void 通貨コードが空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Money(BigDecimal.TEN, " "))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test
@@ -60,11 +61,11 @@ class MoneyTest {
         }
 
         @Test
-        void 異なる通貨同士を加算するとIllegalArgumentExceptionをスローする() {
+        void 異なる通貨同士を加算するとExceptionをスローする() {
             final Money a = new Money(new BigDecimal("100"), "JPY");
             final Money b = new Money(new BigDecimal("100"), "USD");
 
-            assertThatThrownBy(() -> a.add(b)).isInstanceOf(IllegalArgumentException.class);
+            assertThatThrownBy(() -> a.add(b)).isInstanceOf(InvalidValueException.class);
         }
     }
 

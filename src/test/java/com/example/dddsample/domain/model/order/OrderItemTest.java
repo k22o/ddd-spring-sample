@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.order;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.product.ProductId;
 import com.example.dddsample.domain.model.shared.Money;
 import com.example.dddsample.domain.model.shared.Quantity;
@@ -21,14 +22,14 @@ class OrderItemTest {
     class Constructor {
 
         @Test
-        void 商品名が空の場合はIllegalArgumentExceptionをスローする() {
+        void 商品名が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new OrderItem(
                     new OrderItemId("item-1"),
                     new ProductId("product-1"),
                     " ",
                     new Money(new BigDecimal("1000"), "JPY"),
                     new Quantity(1)))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test

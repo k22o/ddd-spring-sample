@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.product;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -10,12 +11,9 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public record ProductId(String value) {
 
-    /**
-     * @throws IllegalArgumentException 値が空の場合
-     */
     public ProductId {
         if (value.isBlank()) {
-            throw new IllegalArgumentException("商品IDは必須です");
+            throw new InvalidValueException("商品IDは必須です");
         }
     }
 }

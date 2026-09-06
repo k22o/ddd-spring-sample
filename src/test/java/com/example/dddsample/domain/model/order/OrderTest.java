@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.order;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.customer.CustomerId;
 import com.example.dddsample.domain.model.product.ProductId;
 import com.example.dddsample.domain.model.shared.Address;
@@ -38,7 +39,7 @@ class OrderTest {
     class Constructor {
 
         @Test
-        void 注文明細が空の場合はIllegalArgumentExceptionをスローする() {
+        void 注文明細が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Order(
                     new OrderId("order-1"),
                     new CustomerId("customer-1"),
@@ -48,7 +49,7 @@ class OrderTest {
                     ADDRESS,
                     null,
                     CREATED_AT))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
     }
 
@@ -70,10 +71,10 @@ class OrderTest {
         }
 
         @Test
-        void 注文明細が空の場合はIllegalArgumentExceptionをスローする() {
+        void 注文明細が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> Order.create(
                     new OrderId("order-1"), new CustomerId("customer-1"), List.of(), ADDRESS, CREATED_AT))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
     }
 
@@ -93,21 +94,21 @@ class OrderTest {
         }
 
         @Test
-        void CONFIRMED状態の注文を確定しようとするとIllegalStateExceptionをスローする() {
+        void CONFIRMED状態の注文を確定しようとするとExceptionをスローする() {
             final Order confirmed = Order.create(
                     new OrderId("order-1"), new CustomerId("customer-1"),
                     List.of(item("product-1", "1000", 1)), ADDRESS, CREATED_AT).confirm("payment-1");
 
-            assertThatThrownBy(() -> confirmed.confirm("payment-2")).isInstanceOf(IllegalStateException.class);
+            assertThatThrownBy(() -> confirmed.confirm("payment-2")).isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void CANCELLED状態の注文を確定しようとするとIllegalStateExceptionをスローする() {
+        void CANCELLED状態の注文を確定しようとするとExceptionをスローする() {
             final Order cancelled = Order.create(
                     new OrderId("order-1"), new CustomerId("customer-1"),
                     List.of(item("product-1", "1000", 1)), ADDRESS, CREATED_AT).cancel();
 
-            assertThatThrownBy(() -> cancelled.confirm("payment-1")).isInstanceOf(IllegalStateException.class);
+            assertThatThrownBy(() -> cancelled.confirm("payment-1")).isInstanceOf(InvalidValueException.class);
         }
     }
 
@@ -126,21 +127,21 @@ class OrderTest {
         }
 
         @Test
-        void CONFIRMED状態の注文をキャンセルしようとするとIllegalStateExceptionをスローする() {
+        void CONFIRMED状態の注文をキャンセルしようとするとExceptionをスローする() {
             final Order confirmed = Order.create(
                     new OrderId("order-1"), new CustomerId("customer-1"),
                     List.of(item("product-1", "1000", 1)), ADDRESS, CREATED_AT).confirm("payment-1");
 
-            assertThatThrownBy(confirmed::cancel).isInstanceOf(IllegalStateException.class);
+            assertThatThrownBy(confirmed::cancel).isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void CANCELLED状態の注文を再度キャンセルしようとするとIllegalStateExceptionをスローする() {
+        void CANCELLED状態の注文を再度キャンセルしようとするとExceptionをスローする() {
             final Order cancelled = Order.create(
                     new OrderId("order-1"), new CustomerId("customer-1"),
                     List.of(item("product-1", "1000", 1)), ADDRESS, CREATED_AT).cancel();
 
-            assertThatThrownBy(cancelled::cancel).isInstanceOf(IllegalStateException.class);
+            assertThatThrownBy(cancelled::cancel).isInstanceOf(InvalidValueException.class);
         }
     }
 }

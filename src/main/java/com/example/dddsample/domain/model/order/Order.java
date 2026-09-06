@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.order;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.customer.CustomerId;
 import com.example.dddsample.domain.model.shared.Address;
 import com.example.dddsample.domain.model.shared.Money;
@@ -26,9 +27,6 @@ public class Order {
         @Nullable String paymentId;
         LocalDateTime createdAt;
 
-    /**
-     * @throws IllegalArgumentException 注文明細が1件もない場合
-     */
     public Order(OrderId id,
                   CustomerId customerId,
                   OrderStatus status,
@@ -39,7 +37,7 @@ public class Order {
                   LocalDateTime createdAt
                   ) {
         if (items.isEmpty()) {
-            throw new IllegalArgumentException("注文明細は1件以上必須です");
+            throw new InvalidValueException("注文明細は1件以上必須です");
         }
 
         this.id = id;
@@ -62,7 +60,7 @@ public class Order {
      * @param shippingAddress 配送先住所
      * @param createdAt       注文日時
      * @return 作成された {@link Order}
-     * @throws IllegalArgumentException 注文明細が1件もない場合
+     * @throws InvalidValueException 注文明細が1件もない場合
      */
     public static Order create(
             final OrderId id,
@@ -71,7 +69,7 @@ public class Order {
             final Address shippingAddress,
             final LocalDateTime createdAt) {
         if (items.isEmpty()) {
-            throw new IllegalArgumentException("注文明細は1件以上必須です");
+            throw new InvalidValueException("注文明細は1件以上必須です");
         }
         final Money totalAmount = items.stream()
                 .map(OrderItem::subtotal)
@@ -85,11 +83,11 @@ public class Order {
      *
      * @param paymentId 外部決済サービスの支払いID
      * @return 確定後の {@link Order}
-     * @throws IllegalStateException ステータスが {@link OrderStatus#PENDING} でない場合
+     * @throws InvalidValueException ステータスが {@link OrderStatus#PENDING} でない場合
      */
     public Order confirm(final String paymentId) {
         if (status != OrderStatus.PENDING) {
-            throw new IllegalStateException("PENDING状態の注文のみ確定できます: " + status);
+            throw new InvalidValueException("PENDING状態の注文のみ確定できます: " + status);
         }
         return new Order(id, customerId, OrderStatus.CONFIRMED, items, totalAmount, shippingAddress, paymentId, createdAt);
     }
@@ -98,14 +96,14 @@ public class Order {
      * 注文をキャンセルする。
      *
      * @return キャンセル後の {@link Order}
-     * @throws IllegalStateException ステータスが {@link OrderStatus#CONFIRMED} または {@link OrderStatus#CANCELLED} の場合
+     * @throws InvalidValueException ステータスが {@link OrderStatus#CONFIRMED} または {@link OrderStatus#CANCELLED} の場合
      */
     public Order cancel() {
         if (status == OrderStatus.CONFIRMED) {
-            throw new IllegalStateException("確定済みの注文はキャンセルできません");
+            throw new InvalidValueException("確定済みの注文はキャンセルできません");
         }
         if (status == OrderStatus.CANCELLED) {
-            throw new IllegalStateException("すでにキャンセル済みの注文です");
+            throw new InvalidValueException("すでにキャンセル済みの注文です");
         }
         return new Order(id, customerId, OrderStatus.CANCELLED, items, totalAmount, shippingAddress, paymentId, createdAt);
     }

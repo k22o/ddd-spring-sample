@@ -1,10 +1,6 @@
 package com.example.dddsample.presentation.exception;
 
-import com.example.dddsample.domain.exception.CustomerNotFoundException;
-import com.example.dddsample.domain.exception.InsufficientStockException;
-import com.example.dddsample.domain.exception.OrderNotFoundException;
-import com.example.dddsample.domain.exception.PaymentFailedException;
-import com.example.dddsample.domain.exception.ProductNotFoundException;
+import com.example.dddsample.domain.exception.*;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.MethodParameter;
@@ -83,8 +79,8 @@ class GlobalExceptionHandlerTest {
     class HandleIllegalArgument {
 
         @Test
-        void IllegalArgumentExceptionを400に変換する() {
-            final ProblemDetail problemDetail = handler.handleIllegalArgument(new IllegalArgumentException("不正な値です"));
+        void InvalidValueExceptionを400に変換する() {
+            final ProblemDetail problemDetail = handler.handleIllegalArgument(new InvalidValueException("不正な値です"));
 
             assertThat(problemDetail.getStatus()).isEqualTo(HttpStatus.BAD_REQUEST.value());
             assertThat(problemDetail.getDetail()).isEqualTo("不正な値です");

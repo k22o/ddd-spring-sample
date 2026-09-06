@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.product;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.shared.Money;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -15,12 +16,9 @@ import org.jspecify.annotations.Nullable;
 @NullMarked
 public record Product(ProductId id, String name, Money price, @Nullable String description) {
 
-    /**
-     * @throws IllegalArgumentException 商品名が空の場合
-     */
     public Product {
         if (name.isBlank()) {
-            throw new IllegalArgumentException("商品名は必須です");
+            throw new InvalidValueException("商品名は必須です");
         }
     }
 }

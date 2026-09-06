@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.order;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -10,12 +11,9 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public record OrderId(String value) {
 
-    /**
-     * @throws IllegalArgumentException 値が空の場合
-     */
     public OrderId {
         if (value.isBlank()) {
-            throw new IllegalArgumentException("注文IDは必須です");
+            throw new InvalidValueException("注文IDは必須です");
         }
     }
 }

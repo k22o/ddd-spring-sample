@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.product;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.shared.Money;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -19,10 +20,10 @@ class ProductTest {
     class Constructor {
 
         @Test
-        void 商品名が空の場合はIllegalArgumentExceptionをスローする() {
+        void 商品名が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Product(
                     new ProductId("product-1"), " ", new Money(new BigDecimal("1000"), "JPY"), null))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test

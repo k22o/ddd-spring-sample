@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.shared;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -16,13 +17,13 @@ class QuantityTest {
     class Constructor {
 
         @Test
-        void 数量が0の場合はIllegalArgumentExceptionをスローする() {
-            assertThatThrownBy(() -> new Quantity(0)).isInstanceOf(IllegalArgumentException.class);
+        void 数量が0の場合はExceptionをスローする() {
+            assertThatThrownBy(() -> new Quantity(0)).isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void 数量が負値の場合はIllegalArgumentExceptionをスローする() {
-            assertThatThrownBy(() -> new Quantity(-1)).isInstanceOf(IllegalArgumentException.class);
+        void 数量が負値の場合はExceptionをスローする() {
+            assertThatThrownBy(() -> new Quantity(-1)).isInstanceOf(InvalidValueException.class);
         }
 
         @Test

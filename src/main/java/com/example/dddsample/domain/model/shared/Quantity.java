@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.shared;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -10,12 +11,9 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public record Quantity(int value) {
 
-    /**
-     * @throws IllegalArgumentException 数量が1未満の場合
-     */
     public Quantity {
         if (value < 1) {
-            throw new IllegalArgumentException("数量は1以上である必要があります");
+            throw new InvalidValueException("数量は1以上である必要があります");
         }
     }
 }

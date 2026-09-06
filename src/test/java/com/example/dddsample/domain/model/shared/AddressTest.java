@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.shared;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -16,27 +17,27 @@ class AddressTest {
     class Constructor {
 
         @Test
-        void 郵便番号が空の場合はIllegalArgumentExceptionをスローする() {
+        void 郵便番号が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Address(" ", "東京都", "千代田区", "1-1-1"))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void 都道府県が空の場合はIllegalArgumentExceptionをスローする() {
+        void 都道府県が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Address("100-0001", " ", "千代田区", "1-1-1"))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void 市区町村が空の場合はIllegalArgumentExceptionをスローする() {
+        void 市区町村が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Address("100-0001", "東京都", " ", "1-1-1"))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test
-        void 番地建物名が空の場合はIllegalArgumentExceptionをスローする() {
+        void 番地建物名が空の場合はExceptionをスローする() {
             assertThatThrownBy(() -> new Address("100-0001", "東京都", "千代田区", " "))
-                    .isInstanceOf(IllegalArgumentException.class);
+                    .isInstanceOf(InvalidValueException.class);
         }
 
         @Test

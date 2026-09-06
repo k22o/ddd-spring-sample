@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.order;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.product.ProductId;
 import com.example.dddsample.domain.model.shared.Money;
 import com.example.dddsample.domain.model.shared.Quantity;
@@ -20,12 +21,9 @@ public class OrderItem {
     final Money unitPrice;
     final Quantity quantity;
 
-    /**
-     * @throws IllegalArgumentException 商品名が空の場合
-     */
     public OrderItem(OrderItemId id, ProductId productId, String productName, Money unitPrice, Quantity quantity) {
         if (productName.isBlank()) {
-            throw new IllegalArgumentException("商品名は必須です");
+            throw new InvalidValueException("商品名は必須です");
         }
 
         this.id = id;

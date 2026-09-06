@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.shared;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -13,21 +14,18 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public record Address(String postalCode, String prefecture, String city, String street) {
 
-    /**
-     * @throws IllegalArgumentException いずれかの項目が空の場合
-     */
     public Address {
         if (postalCode.isBlank()) {
-            throw new IllegalArgumentException("郵便番号は必須です");
+            throw new InvalidValueException("郵便番号は必須です");
         }
         if (prefecture.isBlank()) {
-            throw new IllegalArgumentException("都道府県は必須です");
+            throw new InvalidValueException("都道府県は必須です");
         }
         if (city.isBlank()) {
-            throw new IllegalArgumentException("市区町村は必須です");
+            throw new InvalidValueException("市区町村は必須です");
         }
         if (street.isBlank()) {
-            throw new IllegalArgumentException("番地・建物名は必須です");
+            throw new InvalidValueException("番地・建物名は必須です");
         }
     }
 }

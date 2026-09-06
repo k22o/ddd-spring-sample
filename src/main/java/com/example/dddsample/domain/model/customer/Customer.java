@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.customer;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import com.example.dddsample.domain.model.shared.Address;
 import lombok.Builder;
 import org.jspecify.annotations.NullMarked;
@@ -16,15 +17,12 @@ import org.jspecify.annotations.NullMarked;
 @Builder
 public record Customer(CustomerId id, String name, String email, Address address) {
 
-    /**
-     * @throws IllegalArgumentException 氏名またはメールアドレスが空の場合
-     */
     public Customer {
         if (name.isBlank()) {
-            throw new IllegalArgumentException("氏名は必須です");
+            throw new InvalidValueException("氏名は必須です");
         }
         if (email.isBlank()) {
-            throw new IllegalArgumentException("メールアドレスは必須です");
+            throw new InvalidValueException("メールアドレスは必須です");
         }
     }
 }

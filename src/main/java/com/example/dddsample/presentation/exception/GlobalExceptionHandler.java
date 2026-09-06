@@ -1,10 +1,6 @@
 package com.example.dddsample.presentation.exception;
 
-import com.example.dddsample.domain.exception.CustomerNotFoundException;
-import com.example.dddsample.domain.exception.InsufficientStockException;
-import com.example.dddsample.domain.exception.OrderNotFoundException;
-import com.example.dddsample.domain.exception.PaymentFailedException;
-import com.example.dddsample.domain.exception.ProductNotFoundException;
+import com.example.dddsample.domain.exception.*;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -65,8 +61,8 @@ public class GlobalExceptionHandler {
      * @param ex 発生した例外
      * @return エラー内容を表す {@link ProblemDetail}
      */
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ProblemDetail handleIllegalArgument(final IllegalArgumentException ex) {
+    @ExceptionHandler(InvalidValueException.class)
+    public ProblemDetail handleIllegalArgument(final InvalidValueException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 

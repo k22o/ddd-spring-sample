@@ -1,5 +1,6 @@
 package com.example.dddsample.domain.model.order;
 
+import com.example.dddsample.domain.exception.InvalidValueException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -16,8 +17,8 @@ class OrderItemIdTest {
     class Constructor {
 
         @Test
-        void 値が空の場合はIllegalArgumentExceptionをスローする() {
-            assertThatThrownBy(() -> new OrderItemId(" ")).isInstanceOf(IllegalArgumentException.class);
+        void 値が空の場合はExceptionをスローする() {
+            assertThatThrownBy(() -> new OrderItemId(" ")).isInstanceOf(InvalidValueException.class);
         }
 
         @Test
